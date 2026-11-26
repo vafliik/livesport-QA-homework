@@ -1,0 +1,16 @@
+{
+  "name": "livesport-match-detail-e2e-simple",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:p1": "playwright test --grep @p1",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

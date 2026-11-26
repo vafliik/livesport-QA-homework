@@ -1,0 +1,21 @@
+# Merge request: P1 testy na desktopu. Výsledek je v MR (JUnit) a v HTML reportu s trace u každého selhání.
+e2e:
+  image: mcr.microsoft.com/playwright:v1.65.1-noble
+  script:
+    - npm ci
+    - npx playwright test --grep @p1
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths: [playwright-report/, test-results/]
+    reports:
+      junit: results/junit.xml
+    expose_as: Playwright report
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Rozšíření:
+# - noční běh celé sady (P2, mobil, jazykové mutace) přes plánovanou pipeline
+# - shardy (parallel: N + --shard) a spojení blob reportů do jednoho HTML reportu
+# - health check prostředí před testy, ať pipeline padne rychle s jasnou příčinou
+# - notifikace do kanálu týmu jen při selhání, s odkazem na report
